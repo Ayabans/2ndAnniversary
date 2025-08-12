@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: #fdf6f6;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('Background.jpg') center/cover no-repeat;
+            position: relative;
+            color: #fff;
+        }
+        
+        .heart-btn {
+            position: absolute;
+            bottom: 30px;
+            background: none;
+            border: none;
+            font-size: 40px;
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+            color: #ff6b6b;
+            transition: transform 0.3s;
+        }
+        
+        .heart-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .nav-list {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 0 20px;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ff6b6b;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #ff6b6b;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #ff6b6b;
+        }
+        
+        /* Love Letter Section */
+        .love-letter {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .love-letter::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cpath fill='none' d='M0 0h24v24H0z'/%3E%3Cpath d='M12 22l-9-4.2v-9.6L12 4l9 4.2v9.6L12 22zm0-2.7l6-2.8V10l-6 2.8v6.5zm-8-2.8l6 2.8v-6.5L4 10v6.5zm8-3.7l6-2.8-6-2.8-6 2.8 6 2.8z' fill='%23ff6b6b'/%3E%3C/svg%3E") center/contain no-repeat;
+            transform: rotate(30deg);
+        }
+        
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            text-align: right;
+            color: #ff6b6b;
+        }
+        
+        /* Timeline Section */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #ff6b6b;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #fff;
+            border: 4px solid #ff6b6b;
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -12px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -12px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-date {
+            color: #ff6b6b;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-text {
+            margin-bottom: 15px;
+        }
+        
+        .timeline-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 10px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+        
+        /* Countdown Section */
+        .countdown-container {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .countdown-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .countdown-box {
+            min-width: 100px;
+            padding: 15px;
+            background-color: #ff6b6b;
+            border-radius: 10px;
+            color: #fff;
+        }
+        
+        .countdown-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        /* Secret Message */
+        .secret-container {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .secret-input {
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            width: 300px;
+            max-width: 100%;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .secret-input:focus {
+            border-color: #ff6b6b;
+        }
+        
+        .secret-message {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .secret-message p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-text {
+            font-size: 1rem;
+        }
+        
+        .footer-heart {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            animation: pulse 1.5s infinite;
+        }
+        
+        /* Responsive Styles */
+        @media screen and (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 20px;
+            }
+            
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+                left: 20px;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .countdown-box {
+                min-width: 70px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Section -->
+    <header id="home">
+        <h1>To My Forever Love</h1>
+        <p class="subtitle">Every day with you is a blessing...</p>
+        <button class="heart-btn" id="scrollDown">💛</button>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#letter" class="nav-link">Letter</a></li>
+                <li class="nav-item"><a href="#timeline" class="nav-link">Our Story</a></li>
+                <li class="nav-item"><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li class="nav-item"><a href="#countdown" class="nav-link">Countdown</a></li>
+                <li class="nav-item"><a href="#secret" class="nav-link">Secret</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Love Letter Section -->
+    <section id="letter">
+        <div class="container">
+            <h2 class="section-title">My Love Letter to You</h2>
+            <div class="love-letter">
+                <div class="letter-content">
+                    <p>My Asawa,</p>
+                    <br>
+                    <p>Always mag start sa pagpapasalamat My Love, thank you palagi sa lahat ng bagay even sa mga small things na ginagawa mo na-appreciate ko lahat. I'm so happy na kasi araw araw na tayong magkasama at nagkikita then ayun wala ng goodbye sa Airport.</p>
+                    <br>
+                    <p>Tiyaka thank you talaga na ikaw yung dumating sa buhay ko kasi hindi ako magiging gantong version kung hindi dahil sayo. Sobrang daming nagbago sa akin, mga bagay na kala ko hindi ko kaya, kayang kaya pala. Tapos eto naka survive tayo sa LDR kinaya natin. Walang magbabago asawa ko a Kahit anong away pa yan.</p>
+                    <br>
+                    <p>Ayun din dahil sa mga problemang dumaan sa atin lalong tumitibay ang relationship natin at tayo na din mismo. Wag ikaw magbabago asawa ko a, salamat palagi. Mahal kita ng sobra sobra.</p>
+                    <br>
+                    <p>So ayun ginawa ko to para ano testament ng ating HAHA love story to celebrate kung ano yung na build natin together tapos looking forward pa sa mga bagay na hindi pa dumadating. So lahat ng memory is trinitreasure ko at thankful palagi.</p>
+                    <br>
+                    <p>Pinapangako kong palagi kitang pipiliin, araw araw. Hindi lang mahal kita sa mga masasayang araw kundi sa mga araw ng sinusubok tayo ng panahon. Kasama kang tumawa, kasama kang umiyak, kasama kang tumanda, and buuhin ang pangarap na kasama ka.</p>
+                    <br>
+                    <p>Thank you and I love you so much for being My Partner, My Palagi, My Best Friend, and My Love.</p>
+                    <br>
+                    <p>Happy 2nd Anniversary Asawa ko! I love you very much!</p>
+                    <br>
+                    <p>Forever yours,</p>
+                </div>
+                <div class="signature">Fritzy 💛</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            <div class="timeline">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">The Day We Met</h3>
+                        <p class="timeline-text">Wala tayo masiyadong picture nung nag pa SM tayo nung first met natin e. Pero ayun mga awkward days pa HAHA mga akbay ko sayong pa simple lang. Thank you sa pagdating sa buhay ko.</p>
+                        <img src="WeMet.jpg" alt="The day we met" class="timeline-image">
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">Our First Date</h3>
+                        <p class="timeline-text">Dito happy ako kasi nakasama kita at ayun nga unang trip natin, pero ayun badtrip sa buhok HAHAHA pero happy kasi kasama ka and nanalo pa tayo ng toy. Balik tayo diyan pag may time sa Riverbanks HAHA.</p>
+                        <img src="PersDeyt.jpg" alt="Our first date" class="timeline-image">
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">Our First Trip</h3>
+                        <p class="timeline-text">Eto naman ang First trip natin na medyo malayo HAHAHA EK! Super happy talaga ako basta kasama ka at Kahit saan tayo. HAHAHAHA yung takot tayong dalawa sa Ferris Wheel kabado pag nasa taas tayo. Then yung pag uwi na badtrip ka pa sa akin yung nasa McDo tayo sa Palengke HAHA.</p>
+                        <img src="PersTrip.jpg" alt="Our first trip" class="timeline-image">
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">When I Knew You Were The One</h3>
+                        <p class="timeline-text">Ahmm hindi eto yung one big moment, pero eto yung collection ng mga maliliit na bagay. Yung mga bagay kung paano ka mag care, pano mo ako pakinggan, pati kung paano ka rin making, kung gaano ka kasarap mag mahal, lahat ng bagay maganda sayo asawa ko at sobrang ganda mo!</p>
+                        <img src="DaWan.jpg" alt="Special moment" class="timeline-image">
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">Today</h3>
+                        <p class="timeline-text">Every day naman basta kasama kita favorite day ko yun. More more pang magagandang memories together lalo na eto lagi na tayong magkasama. I love you so much!</p>
+                        <img src="today.jpg" alt="Today" class="timeline-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Our Moments</h2>
+            <div class="gallery">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item">
+                    <img src="Background.jpg" alt="Gallery image 1" class="gallery-image">
+                    <div class="gallery-caption">Moments</div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item">
+                    <img src="PersDeyt.jpg" alt="Gallery image 2" class="gallery-image">
+                    <div class="gallery-caption">Riverside trip even ma traffic</div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item">
+                    <img src="PersTrip.jpg" alt="Gallery image 3" class="gallery-image">
+                    <div class="gallery-caption">Enchanted Kingdom na di sure kung makakapunta nga. HAHAHAHA!</div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item">
+                    <img src="WeMet.jpg" alt="Gallery image 4" class="gallery-image">
+                    <div class="gallery-caption">Awkward Days!</div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item">
+                    <img src="DaWan.jpg" alt="Gallery image 5" class="gallery-image">
+                    <div class="gallery-caption">One and Only. Thank youuuu always!</div>
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item">
+                    <img src="today.jpg" alt="Gallery image 6" class="gallery-image">
+                    <div class="gallery-caption">Foodtrips always! My Palagi!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal for Gallery Images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img src="" alt="Modal image" class="modal-image" id="modalImage">
+        </div>
+    </div>
+    
+    <!-- Countdown Section -->
+    <section id="countdown">
+        <div class="container">
+            <h2 class="section-title">Counting Down To Our Next Adventure</h2>
+            <div class="countdown-container">
+                <h3 class="countdown-title">Our Special Day Is Coming</h3>
+                <div class="countdown">
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Secret Message Section -->
+    <section id="secret">
+        <div class="container">
+            <h2 class="section-title">A Secret Just For You</h2>
+            <div class="secret-container">
+                <p>Enter our special word to reveal a secret message</p>
+                <input type="text" class="secret-input" id="secretInput" placeholder="Hint: Our favorite tagalog word. . . ">
+                <div class="secret-message" id="secretMessage">
+                    <p>My Palagi,</p>
+                    <p>So etong secret message na to is isa sa patunay na kilala natin ang isa't isa HAHA pero marami naman tayong tagalog word na favorite. But ayun nga Happy 2nd Anniversary Asawa ko! I love you so much! Ikaw ang pinaka magandang bagay na dumating sa akin how lucky am I.</p>
+                    <p>Maraming bagay nagustuhan sayo lahat naman maganda talaga asawa ko, yung mga ngiti mo, kung paano ka mag care sa akin, yung sobrang bait mo, yung pagiging matatag mo. But ayun most of all, i love the way you make me want to be the best version of myself.</p>
+                    <p>You are my home, my heart, my everything, my palagi, my asawa, my love.</p>
+                    <p>Forever yours,</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">Made with <span class="footer-heart">💛</span> for you</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Scroll down button functionality
+        document.getElementById('scrollDown').addEventListener('click', function() {
+            document.getElementById('letter').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+        
+        // Gallery modal functionality
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeModal = document.querySelector('.close-modal');
+        
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                modal.style.display = 'flex';
+                modalImg.src = this.querySelector('.gallery-image').src;
+            });
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+    // Countdown functionality
+    const countdownDate = new Date("August 13, 2025 00:00:00").getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = countdownDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('days').innerText = days.toString().padStart(2, '0');
+        document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+     document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+        
+        // Secret message functionality
+        const secretInput = document.getElementById('secretInput');
+        const secretMessage = document.getElementById('secretMessage');
+        const secretPassword = 'palagi';
+        
+        secretInput.addEventListener('input', function() {
+            if (this.value.toLowerCase() === secretPassword) {
+                secretMessage.style.display = 'block';
+            } else {
+                secretMessage.style.display = 'none';
+            }
+        });
+        
+        // Easter egg
+        document.querySelector('.signature').addEventListener('click', function() {
+            createHearts(20);
+        });
+        
+        function createHearts(count) {
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '💛';
+                heart.style.position = 'fixed';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.top = window.innerHeight + 'px';
+                heart.style.opacity = '1';
+                heart.style.zIndex = '9999';
+                heart.style.pointerEvents = 'none';
+                heart.style.transition = 'top 3s ease-out, opacity 3s ease-out';
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.style.top = Math.random() * window.innerHeight / 2 + 'px';
+                    heart.style.opacity = '0';
+                }, 100);
+                
+                setTimeout(() => {
+                    document.body.removeChild(heart);
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
